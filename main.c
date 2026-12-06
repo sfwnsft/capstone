@@ -1124,7 +1124,7 @@ int main() {
     loadData();
 
     while (1) {
-        printf("\n===== HOSPITAL MANAGEMENT SYSTEM =====\n");
+        printf("\n===== MediAim – HOSPITAL MANAGEMENT SYSTEM =====\n");
         printf("1. Admin Login\n2. Admin Registration\n");
         printf("3. Patient Login\n4. Patient Registration\n5. Exit\n");
         printf("Your choice: ");
