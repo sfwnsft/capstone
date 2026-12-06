@@ -4,29 +4,46 @@
 #define MAX 100
 
 struct Patient {
-    int id, age;
-    char name[50], gender[20], contact[20], address[100], blood[10];
+    int id;
+    int age;
+    char name[50];
+    char gender[20];
+    char contact[20];
+    char address[100];
+    char blood[10];
 };
 
 struct Doctor {
     int id;
-    char name[50], specialization[50], contact[20];
+    char name[50];
+    char specialization[50];
+    char contact[20];
     float fee;
 };
 
 struct Appointment {
-    int id, patientID, doctorID;
-    char date[20], time[20], purpose[100];
+    int id;
+    int patientID;
+    int doctorID;
+    char date[20];
+    char time[20];
+    char purpose[100];
 };
 
 struct Medical {
     int patientID;
-    char diagnosis[100], medicines[100], notes[100];
+    char diagnosis[100];
+    char medicines[100];
+    char notes[100];
 };
 
 struct Bill {
-    int id, patientID;
-    float doctorFee, serviceCharge, total, paid;
+    int id;
+    int patientID;
+    float doctorFee;
+    float serviceCharge;
+    float total;
+    float paid;
 };
 
 struct Patient patients[MAX];
@@ -35,10 +52,12 @@ struct Appointment appointments[MAX];
 struct Medical medical[MAX];
 struct Bill bills[MAX];
 
-int patientCount = 0, doctorCount = 0, appointmentCount = 0;
-int medicalCount = 0, billCount = 0;
+int patientCount = 0;
+int doctorCount = 0;
+int appointmentCount = 0;
+int medicalCount = 0;
+int billCount = 0;
 
-/* Load all saved data */
 
 void loadData() {
     FILE *f;
@@ -46,10 +65,13 @@ void loadData() {
     f = fopen("patients.txt", "r");
     if (f != NULL) {
         while (fscanf(f, "%d\n%49[^\n]\n%d\n%19[^\n]\n%19[^\n]\n%99[^\n]\n%9[^\n]\n",
-        &patients[patientCount].id, patients[patientCount].name,
-        &patients[patientCount].age, patients[patientCount].gender,
-        patients[patientCount].contact, patients[patientCount].address,
-        patients[patientCount].blood) == 7) {
+                      &patients[patientCount].id,
+                      patients[patientCount].name,
+                      &patients[patientCount].age,
+                      patients[patientCount].gender,
+                      patients[patientCount].contact,
+                      patients[patientCount].address,
+                      patients[patientCount].blood) == 7) {
             patientCount++;
         }
         fclose(f);
@@ -58,9 +80,11 @@ void loadData() {
     f = fopen("doctors.txt", "r");
     if (f != NULL) {
         while (fscanf(f, "%d\n%49[^\n]\n%49[^\n]\n%19[^\n]\n%f\n",
-        &doctors[doctorCount].id, doctors[doctorCount].name,
-        doctors[doctorCount].specialization, doctors[doctorCount].contact,
-        &doctors[doctorCount].fee) == 5) {
+                      &doctors[doctorCount].id,
+                      doctors[doctorCount].name,
+                      doctors[doctorCount].specialization,
+                      doctors[doctorCount].contact,
+                      &doctors[doctorCount].fee) == 5) {
             doctorCount++;
         }
         fclose(f);
@@ -69,12 +93,12 @@ void loadData() {
     f = fopen("appointments.txt", "r");
     if (f != NULL) {
         while (fscanf(f, "%d\n%d\n%d\n%19[^\n]\n%19[^\n]\n%99[^\n]\n",
-        &appointments[appointmentCount].id,
-        &appointments[appointmentCount].patientID,
-        &appointments[appointmentCount].doctorID,
-        appointments[appointmentCount].date,
-        appointments[appointmentCount].time,
-        appointments[appointmentCount].purpose) == 6) {
+                      &appointments[appointmentCount].id,
+                      &appointments[appointmentCount].patientID,
+                      &appointments[appointmentCount].doctorID,
+                      appointments[appointmentCount].date,
+                      appointments[appointmentCount].time,
+                      appointments[appointmentCount].purpose) == 6) {
             appointmentCount++;
         }
         fclose(f);
@@ -83,8 +107,10 @@ void loadData() {
     f = fopen("medical.txt", "r");
     if (f != NULL) {
         while (fscanf(f, "%d\n%99[^\n]\n%99[^\n]\n%99[^\n]\n",
-        &medical[medicalCount].patientID, medical[medicalCount].diagnosis,
-        medical[medicalCount].medicines, medical[medicalCount].notes) == 4) {
+                      &medical[medicalCount].patientID,
+                      medical[medicalCount].diagnosis,
+                      medical[medicalCount].medicines,
+                      medical[medicalCount].notes) == 4) {
             medicalCount++;
         }
         fclose(f);
@@ -93,83 +119,119 @@ void loadData() {
     f = fopen("bills.txt", "r");
     if (f != NULL) {
         while (fscanf(f, "%d\n%d\n%f\n%f\n%f\n%f\n",
-        &bills[billCount].id, &bills[billCount].patientID,
-        &bills[billCount].doctorFee, &bills[billCount].serviceCharge,
-        &bills[billCount].total, &bills[billCount].paid) == 6) {
+                      &bills[billCount].id,
+                      &bills[billCount].patientID,
+                      &bills[billCount].doctorFee,
+                      &bills[billCount].serviceCharge,
+                      &bills[billCount].total,
+                      &bills[billCount].paid) == 6) {
             billCount++;
         }
         fclose(f);
     }
 }
 
-/* Save functions */
 
 void savePatients() {
     FILE *f = fopen("patients.txt", "w");
-    int i;
 
-    for (i = 0; i < patientCount; i++) {
+    for (int i = 0; i < patientCount; i++) {
         fprintf(f, "%d\n%s\n%d\n%s\n%s\n%s\n%s\n",
-        patients[i].id, patients[i].name, patients[i].age,
-        patients[i].gender, patients[i].contact, patients[i].address,
-        patients[i].blood);
+                patients[i].id,
+                patients[i].name,
+                patients[i].age,
+                patients[i].gender,
+                patients[i].contact,
+                patients[i].address,
+                patients[i].blood);
     }
+
     fclose(f);
 }
 
 void saveDoctors() {
     FILE *f = fopen("doctors.txt", "w");
-    int i;
 
-    for (i = 0; i < doctorCount; i++) {
-        fprintf(f, "%d\n%s\n%s\n%s\n%.2f\n", doctors[i].id,
-        doctors[i].name, doctors[i].specialization,
-        doctors[i].contact, doctors[i].fee);
+    for (int i = 0; i < doctorCount; i++) {
+        fprintf(f, "%d\n%s\n%s\n%s\n%.2f\n",
+                doctors[i].id,
+                doctors[i].name,
+                doctors[i].specialization,
+                doctors[i].contact,
+                doctors[i].fee);
     }
+
     fclose(f);
 }
 
 void saveAppointments() {
     FILE *f = fopen("appointments.txt", "w");
-    int i;
 
-    for (i = 0; i < appointmentCount; i++) {
+    for (int i = 0; i < appointmentCount; i++) {
         fprintf(f, "%d\n%d\n%d\n%s\n%s\n%s\n",
-        appointments[i].id, appointments[i].patientID,
-        appointments[i].doctorID, appointments[i].date,
-        appointments[i].time, appointments[i].purpose);
+                appointments[i].id,
+                appointments[i].patientID,
+                appointments[i].doctorID,
+                appointments[i].date,
+                appointments[i].time,
+                appointments[i].purpose);
     }
+
     fclose(f);
 }
 
 void saveMedical() {
     FILE *f = fopen("medical.txt", "w");
-    int i;
 
-    for (i = 0; i < medicalCount; i++) {
-        fprintf(f, "%d\n%s\n%s\n%s\n", medical[i].patientID,
-        medical[i].diagnosis, medical[i].medicines, medical[i].notes);
+    for (int i = 0; i < medicalCount; i++) {
+        fprintf(f, "%d\n%s\n%s\n%s\n",
+                medical[i].patientID,
+                medical[i].diagnosis,
+                medical[i].medicines,
+                medical[i].notes);
     }
+
     fclose(f);
 }
 
 void saveBills() {
     FILE *f = fopen("bills.txt", "w");
-    int i;
 
-    for (i = 0; i < billCount; i++) {
+    for (int i = 0; i < billCount; i++) {
         fprintf(f, "%d\n%d\n%.2f\n%.2f\n%.2f\n%.2f\n",
-        bills[i].id, bills[i].patientID, bills[i].doctorFee,
-        bills[i].serviceCharge, bills[i].total, bills[i].paid);
+                bills[i].id,
+                bills[i].patientID,
+                bills[i].doctorFee,
+                bills[i].serviceCharge,
+                bills[i].total,
+                bills[i].paid);
     }
+
     fclose(f);
 }
 
-/* Patient functions */
 
-void addPatient() {
+int patientIDExists(int id) {
+    for (int i = 0; i < patientCount; i++) {
+        if (patients[i].id == id) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+int addPatient() {
+    int id;
+
     printf("\nPatient ID: ");
-    scanf("%d", &patients[patientCount].id);
+    scanf("%d", &id);
+
+    if (patientIDExists(id) == 1) {
+        printf("Patient ID already exists. Patient not added.\n");
+        return 0;
+    }
+    patients[patientCount].id = id;
 
     printf("Name: ");
     scanf(" %[^\n]", patients[patientCount].name);
@@ -192,56 +254,74 @@ void addPatient() {
     patientCount++;
     savePatients();
     printf("Patient registered successfully.\n");
+    return 1;
 }
 
 void showPatients() {
-    int i;
-
-    for (i = 0; i < patientCount; i++) {
-        printf("\nID: %d\nName: %s\nAge: %d\nGender: %s\nContact: %s\nAddress: %s\nBlood: %s\n",
-        patients[i].id, patients[i].name, patients[i].age,
-        patients[i].gender, patients[i].contact, patients[i].address,
-        patients[i].blood);
+    for (int i = 0; i < patientCount; i++) {
+        printf("\nID: %d\nName: %s\nAge: %d\nGender: %s\n"
+               "Contact: %s\nAddress: %s\nBlood: %s\n",
+               patients[i].id,
+               patients[i].name,
+               patients[i].age,
+               patients[i].gender,
+               patients[i].contact,
+               patients[i].address,
+               patients[i].blood);
     }
 }
 
 void searchPatient() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Patient ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < patientCount; i++) {
+    for (int i = 0; i < patientCount; i++) {
         if (patients[i].id == id) {
-            printf("\nID: %d\nName: %s\nAge: %d\nGender: %s\nContact: %s\nAddress: %s\nBlood: %s\n",
-            patients[i].id, patients[i].name, patients[i].age,
-            patients[i].gender, patients[i].contact, patients[i].address,
-            patients[i].blood);
+            printf("\nID: %d\nName: %s\nAge: %d\nGender: %s\n"
+                   "Contact: %s\nAddress: %s\nBlood: %s\n",
+                   patients[i].id,
+                   patients[i].name,
+                   patients[i].age,
+                   patients[i].gender,
+                   patients[i].contact,
+                   patients[i].address,
+                   patients[i].blood);
             found = 1;
         }
     }
 
-    if (found == 0) printf("Patient not found.\n");
+    if (found == 0) {
+        printf("Patient not found.\n");
+    }
 }
 
 void updatePatient() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Patient ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < patientCount; i++) {
+    for (int i = 0; i < patientCount; i++) {
         if (patients[i].id == id) {
             printf("New Name: ");
             scanf(" %[^\n]", patients[i].name);
+
             printf("New Age: ");
             scanf("%d", &patients[i].age);
+
             printf("New Gender: ");
             scanf(" %[^\n]", patients[i].gender);
+
             printf("New Contact: ");
             scanf(" %[^\n]", patients[i].contact);
+
             printf("New Address: ");
             scanf(" %[^\n]", patients[i].address);
+
             printf("New Blood Group: ");
             scanf(" %[^\n]", patients[i].blood);
 
@@ -251,20 +331,24 @@ void updatePatient() {
         }
     }
 
-    if (found == 0) printf("Patient not found.\n");
+    if (found == 0) {
+        printf("Patient not found.\n");
+    }
 }
 
 void deletePatient() {
-    int id, i, j, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Patient ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < patientCount; i++) {
+    for (int i = 0; i < patientCount; i++) {
         if (patients[i].id == id) {
-            for (j = i; j < patientCount - 1; j++) {
+            for (int j = i; j < patientCount - 1; j++) {
                 patients[j] = patients[j + 1];
             }
+
             patientCount--;
             savePatients();
             printf("Patient deleted.\n");
@@ -273,10 +357,11 @@ void deletePatient() {
         }
     }
 
-    if (found == 0) printf("Patient not found.\n");
+    if (found == 0) {
+        printf("Patient not found.\n");
+    }
 }
 
-/* Doctor functions */
 
 void addDoctor() {
     printf("\nDoctor ID: ");
@@ -300,47 +385,58 @@ void addDoctor() {
 }
 
 void showDoctors() {
-    int i;
-
-    for (i = 0; i < doctorCount; i++) {
-        printf("\nID: %d\nName: %s\nSpecialization: %s\nContact: %s\nFee: %.2f\n",
-        doctors[i].id, doctors[i].name, doctors[i].specialization,
-        doctors[i].contact, doctors[i].fee);
+    for (int i = 0; i < doctorCount; i++) {
+        printf("\nID: %d\nName: %s\nSpecialization: %s\n"
+               "Contact: %s\nFee: %.2f\n",
+               doctors[i].id,
+               doctors[i].name,
+               doctors[i].specialization,
+               doctors[i].contact,
+               doctors[i].fee);
     }
 }
 
 void searchDoctor() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Doctor ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctorCount; i++) {
         if (doctors[i].id == id) {
             printf("\nName: %s\nSpecialization: %s\nContact: %s\nFee: %.2f\n",
-            doctors[i].name, doctors[i].specialization,
-            doctors[i].contact, doctors[i].fee);
+                   doctors[i].name,
+                   doctors[i].specialization,
+                   doctors[i].contact,
+                   doctors[i].fee);
             found = 1;
         }
     }
 
-    if (found == 0) printf("Doctor not found.\n");
+    if (found == 0) {
+        printf("Doctor not found.\n");
+    }
 }
 
 void updateDoctor() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Doctor ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctorCount; i++) {
         if (doctors[i].id == id) {
             printf("New Name: ");
             scanf(" %[^\n]", doctors[i].name);
+
             printf("New Specialization: ");
             scanf(" %[^\n]", doctors[i].specialization);
+
             printf("New Contact: ");
             scanf(" %[^\n]", doctors[i].contact);
+
             printf("New Fee: ");
             scanf("%f", &doctors[i].fee);
 
@@ -350,20 +446,24 @@ void updateDoctor() {
         }
     }
 
-    if (found == 0) printf("Doctor not found.\n");
+    if (found == 0) {
+        printf("Doctor not found.\n");
+    }
 }
 
 void deleteDoctor() {
-    int id, i, j, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Doctor ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctorCount; i++) {
         if (doctors[i].id == id) {
-            for (j = i; j < doctorCount - 1; j++) {
+            for (int j = i; j < doctorCount - 1; j++) {
                 doctors[j] = doctors[j + 1];
             }
+
             doctorCount--;
             saveDoctors();
             printf("Doctor deleted.\n");
@@ -372,16 +472,16 @@ void deleteDoctor() {
         }
     }
 
-    if (found == 0) printf("Doctor not found.\n");
+    if (found == 0) {
+        printf("Doctor not found.\n");
+    }
 }
 
-/* Appointment functions */
 
-int checkDoctorAvailability(int doctorID, char date[], char time[]) {
-    int i;
-
-    for (i = 0; i < appointmentCount; i++) {
-        if (appointments[i].doctorID == doctorID &&
+int checkDoctorAvailability(int doctorID, char date[], char time[], int ignoreID) {
+    for (int i = 0; i < appointmentCount; i++) {
+        if (appointments[i].id != ignoreID &&
+            appointments[i].doctorID == doctorID &&
             strcmp(appointments[i].date, date) == 0 &&
             strcmp(appointments[i].time, time) == 0) {
             return 0;
@@ -392,7 +492,8 @@ int checkDoctorAvailability(int doctorID, char date[], char time[]) {
 }
 
 void addAppointment(int loggedPatientID) {
-    int doctorID, available;
+    int doctorID;
+    int available;
 
     printf("\nAppointment ID: ");
     scanf("%d", &appointments[appointmentCount].id);
@@ -415,8 +516,9 @@ void addAppointment(int loggedPatientID) {
     scanf(" %[^\n]", appointments[appointmentCount].time);
 
     available = checkDoctorAvailability(doctorID,
-                appointments[appointmentCount].date,
-                appointments[appointmentCount].time);
+                                        appointments[appointmentCount].date,
+                                        appointments[appointmentCount].time,
+                                        -1);
 
     if (available == 1) {
         appointments[appointmentCount].doctorID = doctorID;
@@ -433,72 +535,95 @@ void addAppointment(int loggedPatientID) {
 }
 
 void showAppointments() {
-    int i;
-
-    for (i = 0; i < appointmentCount; i++) {
-        printf("\nAppointment ID: %d\nPatient ID: %d\nDoctor ID: %d\nDate: %s\nTime: %s\nPurpose: %s\n",
-        appointments[i].id, appointments[i].patientID,
-        appointments[i].doctorID, appointments[i].date,
-        appointments[i].time, appointments[i].purpose);
+    for (int i = 0; i < appointmentCount; i++) {
+        printf("\nAppointment ID: %d\nPatient ID: %d\nDoctor ID: %d\n"
+               "Date: %s\nTime: %s\nPurpose: %s\n",
+               appointments[i].id,
+               appointments[i].patientID,
+               appointments[i].doctorID,
+               appointments[i].date,
+               appointments[i].time,
+               appointments[i].purpose);
     }
 }
 
 void searchAppointment() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Appointment ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < appointmentCount; i++) {
+    for (int i = 0; i < appointmentCount; i++) {
         if (appointments[i].id == id) {
-            printf("\nPatient ID: %d\nDoctor ID: %d\nDate: %s\nTime: %s\nPurpose: %s\n",
-            appointments[i].patientID, appointments[i].doctorID,
-            appointments[i].date, appointments[i].time,
-            appointments[i].purpose);
+            printf("\nPatient ID: %d\nDoctor ID: %d\n"
+                   "Date: %s\nTime: %s\nPurpose: %s\n",
+                   appointments[i].patientID,
+                   appointments[i].doctorID,
+                   appointments[i].date,
+                   appointments[i].time,
+                   appointments[i].purpose);
             found = 1;
         }
     }
 
-    if (found == 0) printf("Appointment not found.\n");
+    if (found == 0) {
+        printf("Appointment not found.\n");
+    }
 }
 
 void updateAppointment(int loggedPatientID) {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
+    char newDate[20];
+    char newTime[20];
 
     printf("Enter Appointment ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < appointmentCount; i++) {
+    for (int i = 0; i < appointmentCount; i++) {
         if (appointments[i].id == id &&
             (loggedPatientID == -1 || appointments[i].patientID == loggedPatientID)) {
             printf("New Date: ");
-            scanf(" %[^\n]", appointments[i].date);
-            printf("New Time: ");
-            scanf(" %[^\n]", appointments[i].time);
+            scanf(" %19[^\n]", newDate);
 
-            saveAppointments();
-            printf("Appointment rescheduled.\n");
+            printf("New Time: ");
+            scanf(" %19[^\n]", newTime);
+
+            if (checkDoctorAvailability(appointments[i].doctorID,
+                                        newDate, newTime, id) == 1) {
+                strcpy(appointments[i].date, newDate);
+                strcpy(appointments[i].time, newTime);
+                saveAppointments();
+                printf("Appointment rescheduled.\n");
+            } else {
+                printf("Doctor is not available at this time.\n");
+            }
             found = 1;
         }
     }
 
-    if (found == 0) printf("Appointment not found.\n");
+    if (found == 0) {
+        printf("Appointment not found.\n");
+    }
 }
 
-/* Medical record functions */
 
 void addMedical() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Patient ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < medicalCount; i++) {
+    for (int i = 0; i < medicalCount; i++) {
         if (medical[i].patientID == id) {
             printf("Diagnosis: ");
             scanf(" %[^\n]", medical[i].diagnosis);
+
             printf("Medicines: ");
             scanf(" %[^\n]", medical[i].medicines);
+
             printf("Treatment Notes: ");
             scanf(" %[^\n]", medical[i].notes);
 
@@ -513,8 +638,10 @@ void addMedical() {
 
         printf("Diagnosis: ");
         scanf(" %[^\n]", medical[medicalCount].diagnosis);
+
         printf("Medicines: ");
         scanf(" %[^\n]", medical[medicalCount].medicines);
+
         printf("Treatment Notes: ");
         scanf(" %[^\n]", medical[medicalCount].notes);
 
@@ -525,26 +652,31 @@ void addMedical() {
 }
 
 void searchMedical() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Patient ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < medicalCount; i++) {
+    for (int i = 0; i < medicalCount; i++) {
         if (medical[i].patientID == id) {
             printf("\nDiagnosis: %s\nMedicines: %s\nTreatment Notes: %s\n",
-            medical[i].diagnosis, medical[i].medicines, medical[i].notes);
+                   medical[i].diagnosis,
+                   medical[i].medicines,
+                   medical[i].notes);
             found = 1;
         }
     }
 
-    if (found == 0) printf("Medical record not found.\n");
+    if (found == 0) {
+        printf("Medical record not found.\n");
+    }
 }
 
-/* Billing functions */
 
 void createBill() {
-    int patientID, doctorID, i;
+    int patientID;
+    int doctorID;
 
     printf("Bill ID: ");
     scanf("%d", &bills[billCount].id);
@@ -558,7 +690,7 @@ void createBill() {
 
     bills[billCount].doctorFee = 0;
 
-    for (i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctorCount; i++) {
         if (doctors[i].id == doctorID) {
             bills[billCount].doctorFee = doctors[i].fee;
         }
@@ -569,73 +701,61 @@ void createBill() {
 
     bills[billCount].total = bills[billCount].doctorFee +
                              bills[billCount].serviceCharge;
-    bills[billCount].paid = 0;
 
     printf("Total Bill: %.2f\n", bills[billCount].total);
+
+    printf("Payment Amount: ");
+    scanf("%f", &bills[billCount].paid);
+
+    printf("Remaining Due: %.2f\n",
+           bills[billCount].total - bills[billCount].paid);
 
     billCount++;
     saveBills();
 }
 
 void showBills() {
-    int i;
-
-    for (i = 0; i < billCount; i++) {
-        printf("\nBill ID: %d\nPatient ID: %d\nDoctor Fee: %.2f\nService Charge: %.2f\nTotal: %.2f\nPaid: %.2f\nDue: %.2f\n",
-        bills[i].id, bills[i].patientID, bills[i].doctorFee,
-        bills[i].serviceCharge, bills[i].total, bills[i].paid,
-        bills[i].total - bills[i].paid);
+    for (int i = 0; i < billCount; i++) {
+        printf("\nBill ID: %d\nPatient ID: %d\nDoctor Fee: %.2f\n"
+               "Service Charge: %.2f\nTotal: %.2f\nPaid: %.2f\nDue: %.2f\n",
+               bills[i].id,
+               bills[i].patientID,
+               bills[i].doctorFee,
+               bills[i].serviceCharge,
+               bills[i].total,
+               bills[i].paid,
+               bills[i].total - bills[i].paid);
     }
 }
 
 void searchBill() {
-    int id, i, found = 0;
+    int id;
+    int found = 0;
 
     printf("Enter Bill ID: ");
     scanf("%d", &id);
 
-    for (i = 0; i < billCount; i++) {
+    for (int i = 0; i < billCount; i++) {
         if (bills[i].id == id) {
             printf("Patient ID: %d\nTotal: %.2f\nPaid: %.2f\nDue: %.2f\n",
-            bills[i].patientID, bills[i].total, bills[i].paid,
-            bills[i].total - bills[i].paid);
+                   bills[i].patientID,
+                   bills[i].total,
+                   bills[i].paid,
+                   bills[i].total - bills[i].paid);
             found = 1;
         }
     }
 
-    if (found == 0) printf("Bill not found.\n");
-}
-
-void recordPayment() {
-    int id, i, found = 0;
-    float amount;
-
-    printf("Enter Bill ID: ");
-    scanf("%d", &id);
-
-    for (i = 0; i < billCount; i++) {
-        if (bills[i].id == id) {
-            printf("Payment Amount: ");
-            scanf("%f", &amount);
-
-            bills[i].paid = bills[i].paid + amount;
-            saveBills();
-
-            printf("Payment recorded.\n");
-            printf("Remaining Due: %.2f\n", bills[i].total - bills[i].paid);
-            found = 1;
-        }
+    if (found == 0) {
+        printf("Bill not found.\n");
     }
-
-    if (found == 0) printf("Bill not found.\n");
 }
 
-/* Report function */
 
 void showReport() {
-    int i, j;
     int dailyAppointments = 0;
-    float totalPaid = 0, totalDue = 0;
+    float totalPaid = 0;
+    float totalDue = 0;
     char date[20];
 
     printf("\n========== HOSPITAL REPORT ==========\n");
@@ -644,15 +764,18 @@ void showReport() {
     showPatients();
 
     printf("\n--- Doctor List and Schedules ---\n");
-    for (i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctorCount; i++) {
         printf("\nDoctor: %s\nSpecialization: %s\n",
-        doctors[i].name, doctors[i].specialization);
+               doctors[i].name,
+               doctors[i].specialization);
 
-        for (j = 0; j < appointmentCount; j++) {
+        for (int j = 0; j < appointmentCount; j++) {
             if (appointments[j].doctorID == doctors[i].id) {
                 printf("Appointment: %d | Patient: %d | %s | %s\n",
-                appointments[j].id, appointments[j].patientID,
-                appointments[j].date, appointments[j].time);
+                       appointments[j].id,
+                       appointments[j].patientID,
+                       appointments[j].date,
+                       appointments[j].time);
             }
         }
     }
@@ -667,13 +790,13 @@ void showReport() {
     printf("Enter date to see daily statistics: ");
     scanf(" %[^\n]", date);
 
-    for (i = 0; i < appointmentCount; i++) {
+    for (int i = 0; i < appointmentCount; i++) {
         if (strcmp(appointments[i].date, date) == 0) {
             dailyAppointments++;
         }
     }
 
-    for (i = 0; i < billCount; i++) {
+    for (int i = 0; i < billCount; i++) {
         totalPaid = totalPaid + bills[i].paid;
         totalDue = totalDue + (bills[i].total - bills[i].paid);
     }
@@ -686,12 +809,14 @@ void showReport() {
     printf("Total Due: %.2f\n", totalDue);
 }
 
-/* Simple account registration and login functions */
 
 void registerAdmin() {
     FILE *f;
-    char username[30], password[30], confirmPassword[30];
-    char savedUsername[30], savedPassword[30];
+    char username[30];
+    char password[30];
+    char confirmPassword[30];
+    char savedUsername[30];
+    char savedPassword[30];
     int found = 0;
 
     printf("\n===== ADMIN REGISTRATION =====\n");
@@ -738,8 +863,10 @@ void registerAdmin() {
 
 int loginAdmin() {
     FILE *f;
-    char username[30], password[30];
-    char savedUsername[30], savedPassword[30];
+    char username[30];
+    char password[30];
+    char savedUsername[30];
+    char savedPassword[30];
 
     printf("\n===== ADMIN LOGIN =====\n");
     printf("Username: ");
@@ -769,8 +896,11 @@ int loginAdmin() {
 
 void registerPatient() {
     FILE *f;
-    char username[30], password[30], confirmPassword[30];
-    char savedUsername[30], savedPassword[30];
+    char username[30];
+    char password[30];
+    char confirmPassword[30];
+    char savedUsername[30];
+    char savedPassword[30];
     int savedPatientID;
 
     printf("\n===== PATIENT REGISTRATION =====\n");
@@ -779,7 +909,8 @@ void registerPatient() {
 
     f = fopen("patient_accounts.txt", "r");
     if (f != NULL) {
-        while (fscanf(f, "%29s %29s %d", savedUsername, savedPassword, &savedPatientID) == 3) {
+        while (fscanf(f, "%29s %29s %d",
+                      savedUsername, savedPassword, &savedPatientID) == 3) {
             if (strcmp(username, savedUsername) == 0) {
                 fclose(f);
                 printf("Username already exists.\n");
@@ -806,7 +937,10 @@ void registerPatient() {
     }
 
     printf("\nNow enter your patient information.\n");
-    addPatient();
+    if (addPatient() == 0) {
+        printf("Registration cancelled.\n");
+        return;
+    }
 
     f = fopen("patient_accounts.txt", "a");
     fprintf(f, "%s %s %d\n", username, password, patients[patientCount - 1].id);
@@ -818,8 +952,10 @@ void registerPatient() {
 
 int loginPatient(int *loggedPatientID) {
     FILE *f;
-    char username[30], password[30];
-    char savedUsername[30], savedPassword[30];
+    char username[30];
+    char password[30];
+    char savedUsername[30];
+    char savedPassword[30];
     int savedPatientID;
 
     printf("\n===== PATIENT LOGIN =====\n");
@@ -834,8 +970,8 @@ int loginPatient(int *loggedPatientID) {
         return 0;
     }
 
-    while (fscanf(f, "%29s %29s %d", savedUsername, savedPassword,
-                  &savedPatientID) == 3) {
+    while (fscanf(f, "%29s %29s %d",
+                  savedUsername, savedPassword, &savedPatientID) == 3) {
         if (strcmp(username, savedUsername) == 0 &&
             strcmp(password, savedPassword) == 0) {
             *loggedPatientID = savedPatientID;
@@ -850,7 +986,6 @@ int loginPatient(int *loggedPatientID) {
     return 0;
 }
 
-/* Admin menu */
 
 void adminMenu() {
     int choice;
@@ -865,42 +1000,39 @@ void adminMenu() {
         printf("13. Search Appointment\n14. Reschedule Appointment\n");
         printf("15. Add/Update Medical Record\n16. Search Medical Record\n");
         printf("17. Create Bill\n18. Show Bills\n19. Search Bill\n");
-        printf("20. Record Payment\n21. Generate Report\n22. Logout\n");
+        printf("20. Generate Report\n21. Logout\n");
         printf("Your choice: ");
         scanf("%d", &choice);
 
         switch (choice) {
-            case 1: addPatient(); break;
-            case 2: showPatients(); break;
-            case 3: searchPatient(); break;
-            case 4: updatePatient(); break;
-            case 5: deletePatient(); break;
-            case 6: addDoctor(); break;
-            case 7: showDoctors(); break;
-            case 8: searchDoctor(); break;
-            case 9: updateDoctor(); break;
-            case 10: deleteDoctor(); break;
-            case 11: addAppointment(-1); break;
-            case 12: showAppointments(); break;
-            case 13: searchAppointment(); break;
+            case 1:  addPatient();          break;
+            case 2:  showPatients();        break;
+            case 3:  searchPatient();       break;
+            case 4:  updatePatient();       break;
+            case 5:  deletePatient();       break;
+            case 6:  addDoctor();           break;
+            case 7:  showDoctors();         break;
+            case 8:  searchDoctor();        break;
+            case 9:  updateDoctor();        break;
+            case 10: deleteDoctor();        break;
+            case 11: addAppointment(-1);    break;
+            case 12: showAppointments();    break;
+            case 13: searchAppointment();   break;
             case 14: updateAppointment(-1); break;
-            case 15: addMedical(); break;
-            case 16: searchMedical(); break;
-            case 17: createBill(); break;
-            case 18: showBills(); break;
-            case 19: searchBill(); break;
-            case 20: recordPayment(); break;
-            case 21: showReport(); break;
-            case 22: return;
+            case 15: addMedical();          break;
+            case 16: searchMedical();       break;
+            case 17: createBill();          break;
+            case 18: showBills();           break;
+            case 19: searchBill();          break;
+            case 20: showReport();          break;
+            case 21: return;
             default: printf("Invalid choice.\n");
         }
     }
 }
 
-/* Patient menu */
-
 void patientMenu(int patientID) {
-    int choice, i;
+    int choice;
 
     while (1) {
         printf("\n===== PATIENT MENU =====\n");
@@ -913,12 +1045,17 @@ void patientMenu(int patientID) {
 
         switch (choice) {
             case 1:
-                for (i = 0; i < patientCount; i++) {
+                for (int i = 0; i < patientCount; i++) {
                     if (patients[i].id == patientID) {
-                        printf("\nID: %d\nName: %s\nAge: %d\nGender: %s\nContact: %s\nAddress: %s\nBlood: %s\n",
-                        patients[i].id, patients[i].name, patients[i].age,
-                        patients[i].gender, patients[i].contact,
-                        patients[i].address, patients[i].blood);
+                        printf("\nID: %d\nName: %s\nAge: %d\nGender: %s\n"
+                               "Contact: %s\nAddress: %s\nBlood: %s\n",
+                               patients[i].id,
+                               patients[i].name,
+                               patients[i].age,
+                               patients[i].gender,
+                               patients[i].contact,
+                               patients[i].address,
+                               patients[i].blood);
                     }
                 }
                 break;
@@ -932,11 +1069,13 @@ void patientMenu(int patientID) {
                 break;
 
             case 4:
-                for (i = 0; i < appointmentCount; i++) {
+                for (int i = 0; i < appointmentCount; i++) {
                     if (appointments[i].patientID == patientID) {
                         printf("Appointment: %d | Doctor: %d | %s | %s\n",
-                        appointments[i].id, appointments[i].doctorID,
-                        appointments[i].date, appointments[i].time);
+                               appointments[i].id,
+                               appointments[i].doctorID,
+                               appointments[i].date,
+                               appointments[i].time);
                     }
                 }
                 break;
@@ -946,21 +1085,24 @@ void patientMenu(int patientID) {
                 break;
 
             case 6:
-                for (i = 0; i < medicalCount; i++) {
+                for (int i = 0; i < medicalCount; i++) {
                     if (medical[i].patientID == patientID) {
                         printf("\nDiagnosis: %s\nMedicines: %s\nTreatment Notes: %s\n",
-                        medical[i].diagnosis, medical[i].medicines,
-                        medical[i].notes);
+                               medical[i].diagnosis,
+                               medical[i].medicines,
+                               medical[i].notes);
                     }
                 }
                 break;
 
             case 7:
-                for (i = 0; i < billCount; i++) {
+                for (int i = 0; i < billCount; i++) {
                     if (bills[i].patientID == patientID) {
                         printf("Bill: %d | Total: %.2f | Paid: %.2f | Due: %.2f\n",
-                        bills[i].id, bills[i].total, bills[i].paid,
-                        bills[i].total - bills[i].paid);
+                               bills[i].id,
+                               bills[i].total,
+                               bills[i].paid,
+                               bills[i].total - bills[i].paid);
                     }
                 }
                 break;
@@ -974,10 +1116,10 @@ void patientMenu(int patientID) {
     }
 }
 
-/* Main function */
 
 int main() {
-    int choice, patientID;
+    int choice;
+    int patientID;
 
     loadData();
 
