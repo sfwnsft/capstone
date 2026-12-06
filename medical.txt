@@ -2,3 +2,7 @@
 Flu
 Napa
 Take the medicine regularly.
+5
+Fever
+Fenadin
+Must stay at home.

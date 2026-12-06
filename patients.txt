@@ -1,10 +1,3 @@
-1
-Siam Al Islam
-24
-M
-0100000000
-DIU
-O+
 2
 Siam 2
 24
@@ -12,3 +5,17 @@ M
 01222222222222
 ECB
 B+
+5
+Niko Bellic
+40
+M
+01300000000
+USA
+B+
+10
+Niko Bellic
+40
+M
+01300000000
+NYC
+A+
